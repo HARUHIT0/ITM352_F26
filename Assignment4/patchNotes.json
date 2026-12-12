@@ -1,0 +1,39 @@
+[
+  {
+    "version": "19.1",
+    "date": "2026-12-01",
+    "title": "Prismatic Tour set launch",
+    "source_url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/",
+    "notes": [
+      "Set 19, Prismatic Tour, launches with 94 champions, more than 20 music genres, and the return of Unlockable Champions.",
+      "Player Appreciation Missions offer 500 Treasure Tokens for playing one Set 19 game and a random Mythic Chibi for playing 20 games.",
+      "Pings return, and the scoreboard now shows who sent each ping.",
+      "Tour Collection adds a customizable room with more than 70 unlockable options.",
+      "The XP cost to level from 7 to 8 increases from 56 to 60.",
+      "Training Dummy health increases from 550 to 650.",
+      "Stage 1 minions no longer have 1-component openers; 2-cost Stage 2 and 3-cost Stage 3 carousels are removed.",
+      "Several core items are reworked, including Bloodthirster, Blue Buff, Crownguard, Deathblade, Rabadon's Deathcap, and Titan's Resolve."
+    ]
+  },
+  {
+    "version": "18.7",
+    "date": "2026-11-17",
+    "title": "Teamfight Tactics patch 18.7",
+    "notes": [],
+    "source_url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-7"
+  },
+  {
+    "version": "18.6",
+    "date": "2026-11-03",
+    "title": "Teamfight Tactics patch 18.6",
+    "notes": [],
+    "source_url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-6"
+  },
+  {
+    "version": "18.5",
+    "date": "2026-10-20",
+    "title": "TFT patch 18.5",
+    "notes": [],
+    "source_url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-5"
+  }
+]

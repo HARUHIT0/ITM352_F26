@@ -1,0 +1,43 @@
+<h1>Patch Notes</h1>
+<a href="{{ url_for('home') }}">Back to Home</a>
+
+{% if patch_notes %}
+    <form method="get" action="{{ url_for('patch_notes') }}">
+        <label for="version">Choose a patch:</label>
+        <select id="version" name="version">
+            {% for patch in patch_notes %}
+                <option value="{{ patch.version }}"
+                    {% if selected_patch and selected_patch.version == patch.version %}selected{% endif %}>
+                    {{ patch.version }} — {{ patch.date }}
+                </option>
+            {% endfor %}
+        </select>
+        <button type="submit">View patch</button>
+    </form>
+
+    {% if selected_patch %}
+        <article>
+            <h2>Version {{ selected_patch.version }} — {{ selected_patch.title }}</h2>
+            <p>{{ selected_patch.date }}</p>
+            {% if selected_patch.notes %}
+                <ul>
+                    {% for note in selected_patch.notes %}
+                        <li>{{ note }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {% if selected_patch.source_url %}
+                <p>
+                    <a href="{{ selected_patch.source_url }}" target="_blank"
+                       rel="noopener noreferrer">
+                        Read the full patch notes on Riot's website
+                    </a>
+                </p>
+            {% endif %}
+        </article>
+    {% elif selected_version %}
+        <p role="alert">No patch notes found for version {{ selected_version }}.</p>
+    {% endif %}
+{% else %}
+    <p>No patch notes are available.</p>
+{% endif %}
