@@ -1,3 +1,4 @@
+# Flask application for displaying player analytics and champion usage from Riot API data.
 import os
 
 import requests
