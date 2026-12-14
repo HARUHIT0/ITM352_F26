@@ -4,6 +4,7 @@ import requests
 import json
 from pathlib import Path
 from flask import Flask, render_template, request, session
+from bs4 import BeautifulSoup
 
 from champUsage import calculate_champion_usage
 from playerAnalytics import analyze_matches
@@ -18,6 +19,18 @@ from riot_api import (
 
 REGIONS = ("americas", "asia", "europe", "sea")
 MAX_MATCHES = 20
+
+
+def fetch_live_patch_notes(source_url):
+    response = requests.get(source_url, timeout=20)
+    response.raise_for_status()
+
+    soup = BeautifulSoup(response.text, "html.parser")
+    main = soup.find("main")
+    if not main:
+        raise ValueError("Riot patch page did not contain article content.")
+
+    return main.get_text("\n", strip=True)
 
 # From Riot API documentation, these are common error messages for certain HTTP status codes.
 def riot_error_message(status_code):
@@ -205,7 +218,8 @@ def create_app():
             boards_analyzed=boards_analyzed,
             match_ids=match_ids,
         )
- #reads patchNotes.json and sends its data to patch_notes.html
+    
+    #reads patchNotes.json and sends its data to patch_notes.html
     @app.route("/patch_notes")
     def patch_notes():
         notes_path = Path(app.root_path) / "patchNotes.json"
@@ -226,11 +240,24 @@ def create_app():
         else:
             selected_patch = patch_notes[0] if patch_notes else None
 
+        live_text = ""
+        live_error = None
+        if selected_patch and selected_patch.get("source_url"):
+            try:
+                live_text = fetch_live_patch_notes(selected_patch["source_url"])
+            except (requests.RequestException, ValueError):
+                live_error = (
+                    "Live Riot patch notes could not be loaded. "
+                    "Showing the saved notes instead."
+                )
+
         return render_template(
             "patch_notes.html",
             patch_notes=patch_notes,
             selected_patch=selected_patch,
             selected_version=selected_version,
+            live_text=live_text,
+            live_error=live_error,
         )
 
     return app

@@ -19,7 +19,14 @@
         <article>
             <h2>Version {{ selected_patch.version }} — {{ selected_patch.title }}</h2>
             <p>{{ selected_patch.date }}</p>
-            {% if selected_patch.notes %}
+
+            {% if live_error %}
+                <p role="alert">{{ live_error }}</p>
+            {% endif %}
+
+            {% if live_text %}
+                <div style="white-space: pre-line;">{{ live_text }}</div>
+            {% elif selected_patch.notes %}
                 <ul>
                     {% for note in selected_patch.notes %}
                         <li>{{ note }}</li>
