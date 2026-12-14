@@ -673,6 +673,125 @@ tbody tr:last-child td {
     font-size: 0.88rem;
 }
 
+.topbar .nav-links {
+    margin-top: 0;
+}
+
+.guide-index {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.guide-index .eyebrow {
+    grid-column: 1 / -1;
+    margin-bottom: 0.25rem;
+}
+
+.guide-index a {
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: #dce5ef;
+    background: rgba(139, 92, 246, 0.07);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.guide-index a:hover {
+    border-color: rgba(241, 199, 91, 0.65);
+    color: var(--text);
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.guide-card {
+    scroll-margin-top: 1.25rem;
+    min-height: 260px;
+    padding: clamp(1.35rem, 3vw, 2rem);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background:
+        linear-gradient(145deg, rgba(139, 92, 246, 0.12), transparent 65%),
+        var(--panel-light);
+    box-shadow: var(--shadow);
+}
+
+.guide-card h2 {
+    margin: 0.55rem 0 0.75rem;
+    font-size: 1.55rem;
+}
+
+.guide-card p {
+    color: var(--muted);
+}
+
+.guide-card ul {
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.guide-card li {
+    margin-bottom: 0.55rem;
+    color: #dce5ef;
+}
+
+.guide-card li::marker,
+.tips-grid span {
+    color: var(--accent);
+}
+
+.guide-number {
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.tips-card {
+    margin-top: 1.25rem;
+    padding: clamp(1.35rem, 4vw, 2.25rem);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background:
+        linear-gradient(145deg, rgba(241, 199, 91, 0.09), transparent 55%),
+        var(--panel);
+    box-shadow: var(--shadow);
+}
+
+.tips-card h2 {
+    margin-bottom: 1rem;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.tip-item {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    align-items: start;
+    gap: 0.6rem;
+    padding: 0.9rem;
+    border: 1px solid rgba(241, 199, 91, 0.18);
+    border-radius: 10px;
+    background: rgba(10, 7, 22, 0.55);
+}
+
+.tip-item p {
+    margin: 0;
+    color: #dce5ef;
+}
+
 @media (max-width: 760px) {
     .page-shell {
         width: min(100% - 1.25rem, 1120px);
@@ -691,7 +810,10 @@ tbody tr:last-child td {
     .form-grid,
     .match-grid,
     .stats,
-    .visualizer-grid {
+    .visualizer-grid,
+    .guide-grid,
+    .guide-index,
+    .tips-grid {
         grid-template-columns: 1fr;
     }
 

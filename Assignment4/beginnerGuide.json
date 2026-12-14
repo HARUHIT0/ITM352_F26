@@ -1,0 +1,66 @@
+{
+  "sections": [
+    {
+      "title": "Understand the Objective",
+      "summary": "Build and position a team of champions, then let them automatically battle through rounds. The goal is to finish ahead of seven other players.",
+      "points": [
+        "The lobby lasts until only one player has all of their health remaining.",
+        "Each loss reduces your health, while winning rounds can protect your health and gold.",
+        "Choose a high placement in every lobby: first place wins the match."
+      ]
+    },
+    {
+      "title": "Draft Champions",
+      "summary": "Buy champions from the shared shop and place them on the board. Three copies of the same champion create a two-star champion.",
+      "points": [
+        "Each champion costs a number of gold based on its tier.",
+        "Collect three copies for a two-star unit or nine copies for a three-star unit.",
+        "Keep the board, bench, and trait bonuses balanced while exploring different champions."
+      ]
+    },
+    {
+      "title": "Use Traits and Augments",
+      "summary": "Traits activate when enough matching champions are on the board. Augments provide powerful choices at set stages.",
+      "points": [
+        "Read the trait breakpoints and add only enough champions to activate strong bonuses.",
+        "Choose augments that support your units, economy, or level plan.",
+        "A flexible augment can keep an otherwise weak board useful."
+      ]
+    },
+    {
+      "title": "Manage Your Economy",
+      "summary": "Gold is used to buy champions and experience. Keep interest and planned income in mind before every reroll.",
+      "points": [
+        "At 10, 20, 30, and 40 gold, interest adds up to five extra gold per round.",
+        "Win streak and loss streak rewards provide bonus income.",
+        "Avoid spending so much that you fall below an important interest breakpoint."
+      ]
+    },
+    {
+      "title": "Level and Reroll",
+      "summary": "Spend gold on experience to increase your level and add room for more champions.",
+      "points": [
+        "Early levels help you stabilize, while later levels unlock the strongest shop pool.",
+        "Slow roll means staying at a mid-game level and rerolling for champions you need.",
+        "Fast-level strategies usually aim to reach level 8 or 9 before upgrading the board."
+      ]
+    },
+    {
+      "title": "Position Your Board",
+      "summary": "Good positioning protects your damage dealers and directs tanks toward enemy threats.",
+      "points": [
+        "Keep fragile carries away from enemies that can jump or rush quickly.",
+        "Spread units slightly against area-of-effect attacks.",
+        "Scout opponents before combat and adapt to what their teams are doing."
+      ]
+    }
+  ],
+  "tips": [
+    "Use items on champions who are likely to remain in your final team.",
+    "Check the shop and carousel before committing to a composition.",
+    "Scout contested units and traits to decide whether to pivot.",
+    "Do not chase a trait bonus if it requires weak champions in every slot.",
+    "Protect a streak or a loss streak only when it does not ruin your economy plan.",
+    "Remove duplicate champions or units that no longer fit before every new combat."
+  ]
+}

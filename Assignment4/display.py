@@ -230,6 +230,19 @@ def create_app():
             boards_analyzed=boards_analyzed,
             match_ids=match_ids,
         )
+
+    @app.route("/beginner-guide")
+    def beginner_guide():
+        guide_path = Path(app.root_path) / "beginnerGuide.json"
+
+        with guide_path.open("r", encoding="utf-8") as file:
+            guide = json.load(file)
+
+        return render_template(
+            "beginner_guide.html",
+            guide_sections=guide.get("sections", []),
+            tips=guide.get("tips", []),
+        )
     
     #reads patchNotes.json and sends its data to patch_notes.html
     @app.route("/patch_notes")
