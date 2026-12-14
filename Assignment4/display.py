@@ -7,7 +7,7 @@ from flask import Flask, render_template, request, session
 from bs4 import BeautifulSoup
 
 from champUsage import calculate_champion_usage
-from playerAnalytics import analyze_matches
+from playerAnalytics import analyze_matches, get_unit_details
 from riot_api import (
     get_matches_by_id,
     get_puuid_by_riot_id,
@@ -147,6 +147,7 @@ def create_app():
         form = session.get("recent_player")
         error = None
         usage = []
+        usage_by_match = []
         matches_analyzed = 0
         boards_analyzed = 0
         match_ids = []
@@ -186,6 +187,16 @@ def create_app():
                 )
                 analysis = calculate_champion_usage(match_data)
                 usage = analysis["champions"]
+                for champion in usage:
+                    champion["details"] = get_unit_details(champion["champion"])
+                usage_by_match = sorted(
+                    usage,
+                    key=lambda champion: (
+                        -champion["match_usage_percent"],
+                        -champion["board_usage_percent"],
+                        champion["champion"],
+                    ),
+                )
                 matches_analyzed = analysis["matches_sampled"]
                 boards_analyzed = analysis["boards_sampled"]
                 if not usage:
@@ -214,6 +225,7 @@ def create_app():
             max_matches=MAX_MATCHES,
             error=error,
             usage=usage,
+            usage_by_match=usage_by_match,
             matches_analyzed=matches_analyzed,
             boards_analyzed=boards_analyzed,
             match_ids=match_ids,

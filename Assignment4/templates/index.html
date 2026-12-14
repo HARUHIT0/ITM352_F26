@@ -4,64 +4,114 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TFT Match Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <h1>TFT Match Analysis</h1>
-    <p>Look up a Riot ID to review recent Teamfight Tactics matches.</p>
-    <a href="{{ url_for('champion_usage') }}">View Champion Usage</a>
-    <a href="{{ url_for('patch_notes') }}">View Patch Notes</a>
-    <form method="post">
-        <p>
-            <label for="game_name">Riot ID game name</label><br>
-            <input id="game_name" name="game_name" value="{{ form.game_name }}" required>
-        </p>
-        <p>
-            <label for="tag_line">Tagline</label><br>
-            <input id="tag_line" name="tag_line" value="{{ form.tag_line }}" required>
-        </p>
-        <p>
-            <label for="region">Routing region</label><br>
-            <select id="region" name="region">
-                {% for region in regions %}
-                    <option value="{{ region }}" {% if form.region == region %}selected{% endif %}>
-                        {{ region|capitalize }}
-                    </option>
-                {% endfor %}
-            </select>
-        </p>
-        <p>
-            <label for="count">Recent matches (1-{{ max_matches }})</label><br>
-            <input id="count" name="count" type="number" min="1" max="{{ max_matches }}"
-                   value="{{ form.count }}" required>
-        </p>
-        <button type="submit">Analyze matches</button>
-    </form>
+    <main class="page-shell">
+        <header class="topbar">
+            <span class="brand">TFT Insights</span>
+            <nav class="nav-links" aria-label="More tools">
+                <a href="{{ url_for('champion_usage') }}">Champion Usage</a>
+                <a href="{{ url_for('patch_notes') }}">Patch Notes</a>
+            </nav>
+        </header>
 
-    {% if error %}
-        <p role="alert">{{ error }}</p>
-    {% endif %}
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Match intelligence</p>
+                <h1>TFT Match Analysis</h1>
+                <p>Look up a Riot ID to review recent Teamfight Tactics matches and spot the patterns behind each placement.</p>
+            </div>
+        </section>
 
-    {% if summary %}
-        <h2>Results for {{ form.game_name }}#{{ form.tag_line }}</h2>
-        <ul>
-            <li>Matches analyzed: {{ summary.matches }}</li>
-            <li>Average placement: {{ summary.average_placement }}</li>
-            <li>Top-four rate: {{ summary.top_four_rate }}%</li>
-            <li>First-place finishes: {{ summary.first_places }}</li>
-        </ul>
+        <section class="content-card" aria-labelledby="lookup-heading">
+            <h2 id="lookup-heading">Analyze a player</h2>
+            <form method="post">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="game_name">Riot ID game name</label>
+                        <input id="game_name" name="game_name" value="{{ form.game_name }}" required>
+                    </div>
+                    <div class="field">
+                        <label for="tag_line">Tagline</label>
+                        <input id="tag_line" name="tag_line" value="{{ form.tag_line }}" required>
+                    </div>
+                    <div class="field">
+                        <label for="region">Routing region</label>
+                        <select id="region" name="region">
+                            {% for region in regions %}
+                                <option value="{{ region }}" {% if form.region == region %}selected{% endif %}>
+                                    {{ region|capitalize }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="count">Recent matches (1-{{ max_matches }})</label>
+                        <input id="count" name="count" type="number" min="1" max="{{ max_matches }}"
+                               value="{{ form.count }}" required>
+                    </div>
+                </div>
+                <div class="submit-row">
+                    <button type="submit">Analyze matches</button>
+                </div>
+            </form>
 
-        <h2>Recent matches</h2>
-        {% for match in matches %}
-            <article>
-                <h3>Placement {{ match.placement }} — {{ match.played_at }}</h3>
-                <p>
-                    Level {{ match.level }},
-                    round {{ match.round }},
-                    {{ match.players_eliminated }} players eliminated
-                </p>
-                <p><strong>Units:</strong> {{ match.units|join(", ") or "None listed" }}</p>
-            </article>
-        {% endfor %}
-    {% endif %}
+            {% if error %}
+                <p class="alert" role="alert">{{ error }}</p>
+            {% endif %}
+        </section>
+
+        {% if summary %}
+            <section class="results" aria-labelledby="results-heading">
+                <div class="result-card">
+                    <p class="eyebrow">Player overview</p>
+                    <h2 id="results-heading">Results for {{ form.game_name }}#{{ form.tag_line }}</h2>
+                    <ul class="stats">
+                        <li>Matches analyzed<strong>{{ summary.matches }}</strong></li>
+                        <li>Average placement<strong>{{ summary.average_placement }}</strong></li>
+                        <li>Top-four rate<strong>{{ summary.top_four_rate }}%</strong></li>
+                        <li>First-place finishes<strong>{{ summary.first_places }}</strong></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2>Recent matches</h2>
+                    <div class="match-grid">
+                        {% for match in matches %}
+                            <article class="match-card">
+                                <h3>Placement {{ match.placement }} — {{ match.played_at }}</h3>
+                                <p>
+                                    Level {{ match.level }},
+                                    round {{ match.round }},
+                                    {{ match.players_eliminated }} players eliminated
+                                </p>
+                                {% if match.unit_details %}
+                                    <div class="unit-grid" aria-label="Units used">
+                                        {% for unit in match.unit_details %}
+                                            <div class="unit-card" title="{{ unit.name }}">
+                                                {% if unit.image_url %}
+                                                    <img src="{{ unit.image_url }}"
+                                                         alt="{{ unit.name }}"
+                                                         loading="lazy"
+                                                         onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+                                                    <span class="unit-fallback" hidden>{{ unit.name }}</span>
+                                                {% else %}
+                                                    <span class="unit-fallback">{{ unit.name }}</span>
+                                                {% endif %}
+                                                <span class="unit-name">{{ unit.name }}</span>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    <p><strong>Units:</strong> None listed</p>
+                                {% endif %}
+                            </article>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+    </main>
 </body>
 </html>

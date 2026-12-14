@@ -4,55 +4,148 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TFT Champion Usage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <h1>TFT Champion Usage</h1>
-    <p>Champion usage across a player's recent matches.</p>
-    <a href="{{ url_for('home') }}">Back to match analysis</a>
+    <main class="page-shell">
+        <header class="topbar">
+            <span class="brand">TFT Insights</span>
+            <a class="back-link" href="{{ url_for('home') }}">← Back to match analysis</a>
+        </header>
 
-    {% if error %}
-        <p role="alert">{{ error }}</p>
-    {% endif %}
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Champion data</p>
+                <h1>TFT Champion Usage</h1>
+                <p class="page-intro">See champion usage across a player's recent matches and boards.</p>
+            </div>
+        </section>
 
-    {% if usage %}
-        <h2>Usage for {{ form.game_name }}#{{ form.tag_line }}</h2>
-        <p>Across {{ matches_analyzed }} matches and {{ boards_analyzed }} player boards.</p>
-        <details>
-            <summary>Show match IDs</summary>
-            <ul>
-                {% for match_id in match_ids %}
-                    <li>{{ match_id }}</li>
-                {% endfor %}
-            </ul>
-        </details>
-        <table>
-            <thead>
-                <tr>
-                    <th scope="col">Champion ID</th>
-                    <th scope="col">Boards using</th>
-                    <th scope="col">Matches with champion</th>
-                    <th scope="col">Average boards per match</th>
-                    <th scope="col">Board usage rate</th>
-                    <th scope="col">Match usage rate</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for champion in usage %}
-                    <tr>
-                        <th scope="row">{{ champion.champion }}</th>
-                        <td>{{ champion.boards_using }}</td>
-                        <td>{{ champion.matches_using }}</td>
-                        <td>{{ champion.average_boards_per_match }}</td>
-                        <td>{{ champion.board_usage_percent }}%</td>
-                        <td>{{ champion.match_usage_percent }}%</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-        <p>
-            Board rate = boards with the champion / boards sampled.
-            Match rate = matches with the champion / matches sampled.
-        </p>
-    {% endif %}
+        {% if error %}
+            <p class="alert" role="alert">{{ error }}</p>
+        {% endif %}
+
+        {% if usage %}
+            <section class="content-card" aria-labelledby="usage-heading">
+                <p class="eyebrow">Player overview</p>
+                <h2 id="usage-heading">Usage for {{ form.game_name }}#{{ form.tag_line }}</h2>
+                <p class="page-intro">Across {{ matches_analyzed }} matches and {{ boards_analyzed }} player boards.</p>
+                <details>
+                    <summary>Show match IDs</summary>
+                    <ul>
+                        {% for match_id in match_ids %}
+                            <li>{{ match_id }}</li>
+                        {% endfor %}
+                    </ul>
+                </details>
+                <div class="visualizer-grid">
+                    <section class="chart-card" aria-labelledby="board-chart-heading">
+                        <p class="eyebrow">Board presence</p>
+                        <h2 id="board-chart-heading">Top 10 board usage</h2>
+                        <p>How often each champion appeared on a sampled board.</p>
+                        <div class="chart-list">
+                            {% for champion in usage[:10] %}
+                                <div class="chart-row">
+                                    <div class="chart-label">
+                                        {% if champion.details.image_url %}
+                                            <img src="{{ champion.details.image_url }}"
+                                                 alt=""
+                                                 loading="lazy"
+                                                 onerror="this.hidden=true">
+                                        {% endif %}
+                                        <span>{{ champion.details.name }}</span>
+                                    </div>
+                                    <div class="chart-track"
+                                         role="progressbar"
+                                         aria-label="{{ champion.details.name }} board usage"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100"
+                                         aria-valuenow="{{ champion.board_usage_percent }}">
+                                        <span class="chart-fill chart-fill-board"
+                                              style="--bar-width: {{ champion.board_usage_percent }}%"></span>
+                                    </div>
+                                    <strong>{{ champion.board_usage_percent }}%</strong>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </section>
+
+                    <section class="chart-card" aria-labelledby="match-chart-heading">
+                        <p class="eyebrow">Match presence</p>
+                        <h2 id="match-chart-heading">Top 10 match usage</h2>
+                        <p>How often each champion appeared in a sampled match.</p>
+                        <div class="chart-list">
+                            {% for champion in usage_by_match[:10] %}
+                                <div class="chart-row">
+                                    <div class="chart-label">
+                                        {% if champion.details.image_url %}
+                                            <img src="{{ champion.details.image_url }}"
+                                                 alt=""
+                                                 loading="lazy"
+                                                 onerror="this.hidden=true">
+                                        {% endif %}
+                                        <span>{{ champion.details.name }}</span>
+                                    </div>
+                                    <div class="chart-track"
+                                         role="progressbar"
+                                         aria-label="{{ champion.details.name }} match usage"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100"
+                                         aria-valuenow="{{ champion.match_usage_percent }}">
+                                        <span class="chart-fill chart-fill-match"
+                                              style="--bar-width: {{ champion.match_usage_percent }}%"></span>
+                                    </div>
+                                    <strong>{{ champion.match_usage_percent }}%</strong>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </section>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Champion</th>
+                                <th scope="col">Boards using</th>
+                                <th scope="col">Matches with champion</th>
+                                <th scope="col">Average boards per match</th>
+                                <th scope="col">Board usage rate</th>
+                                <th scope="col">Match usage rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for champion in usage %}
+                                <tr>
+                                    <th scope="row">
+                                        <div class="usage-champion">
+                                            {% if champion.details.image_url %}
+                                                <img src="{{ champion.details.image_url }}"
+                                                     alt="{{ champion.details.name }}"
+                                                     loading="lazy"
+                                                     onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+                                                <span class="usage-fallback" hidden>{{ champion.details.name }}</span>
+                                            {% else %}
+                                                <span class="usage-fallback">{{ champion.details.name }}</span>
+                                            {% endif %}
+                                            <span>{{ champion.details.name }}</span>
+                                        </div>
+                                    </th>
+                                    <td>{{ champion.boards_using }}</td>
+                                    <td>{{ champion.matches_using }}</td>
+                                    <td>{{ champion.average_boards_per_match }}</td>
+                                    <td>{{ champion.board_usage_percent }}%</td>
+                                    <td>{{ champion.match_usage_percent }}%</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-note">
+                    Board rate = boards with the champion / boards sampled.
+                    Match rate = matches with the champion / matches sampled.
+                </p>
+            </section>
+        {% endif %}
+    </main>
 </body>
 </html>

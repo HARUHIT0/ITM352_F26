@@ -1,50 +1,78 @@
-<h1>Patch Notes</h1>
-<a href="{{ url_for('home') }}">Back to Home</a>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TFT Patch Notes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <span class="brand">TFT Insights</span>
+            <a class="back-link" href="{{ url_for('home') }}">← Back to match analysis</a>
+        </header>
 
-{% if patch_notes %}
-    <form method="get" action="{{ url_for('patch_notes') }}">
-        <label for="version">Choose a patch:</label>
-        <select id="version" name="version">
-            {% for patch in patch_notes %}
-                <option value="{{ patch.version }}"
-                    {% if selected_patch and selected_patch.version == patch.version %}selected{% endif %}>
-                    {{ patch.version }} — {{ patch.date }}
-                </option>
-            {% endfor %}
-        </select>
-        <button type="submit">View patch</button>
-    </form>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Game updates</p>
+                <h1>Patch Notes</h1>
+                <p class="page-intro">Review the latest Teamfight Tactics changes and see what is shaping the meta.</p>
+            </div>
+        </section>
 
-    {% if selected_patch %}
-        <article>
-            <h2>Version {{ selected_patch.version }} — {{ selected_patch.title }}</h2>
-            <p>{{ selected_patch.date }}</p>
+        {% if patch_notes %}
+            <section class="content-card" aria-labelledby="patch-select-heading">
+                <h2 id="patch-select-heading">Choose a patch</h2>
+                <form class="patch-form" method="get" action="{{ url_for('patch_notes') }}">
+                    <div class="field">
+                        <label for="version">Patch version</label>
+                        <select id="version" name="version">
+                            {% for patch in patch_notes %}
+                                <option value="{{ patch.version }}"
+                                    {% if selected_patch and selected_patch.version == patch.version %}selected{% endif %}>
+                                    {{ patch.version }} — {{ patch.date }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit">View patch</button>
+                </form>
+            </section>
 
-            {% if live_error %}
-                <p role="alert">{{ live_error }}</p>
+            {% if selected_patch %}
+                <article class="patch-card">
+                    <p class="eyebrow">Version {{ selected_patch.version }}</p>
+                    <h2>{{ selected_patch.title }}</h2>
+                    <p class="patch-date">{{ selected_patch.date }}</p>
+
+                    {% if live_error %}
+                        <p role="alert">{{ live_error }}</p>
+                    {% endif %}
+
+                    {% if live_text %}
+                        <div style="white-space: pre-line;">{{ live_text }}</div>
+                    {% elif selected_patch.notes %}
+                        <ul>
+                            {% for note in selected_patch.notes %}
+                                <li>{{ note }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                    {% if selected_patch.source_url %}
+                        <a href="{{ selected_patch.source_url }}" target="_blank"
+                           rel="noopener noreferrer">
+                            Read the full patch notes on Riot's website →
+                        </a>
+                    {% endif %}
+                </article>
+            {% elif selected_version %}
+                <p class="alert" role="alert">No patch notes found for version {{ selected_version }}.</p>
             {% endif %}
-
-            {% if live_text %}
-                <div style="white-space: pre-line;">{{ live_text }}</div>
-            {% elif selected_patch.notes %}
-                <ul>
-                    {% for note in selected_patch.notes %}
-                        <li>{{ note }}</li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
-            {% if selected_patch.source_url %}
-                <p>
-                    <a href="{{ selected_patch.source_url }}" target="_blank"
-                       rel="noopener noreferrer">
-                        Read the full patch notes on Riot's website
-                    </a>
-                </p>
-            {% endif %}
-        </article>
-    {% elif selected_version %}
-        <p role="alert">No patch notes found for version {{ selected_version }}.</p>
-    {% endif %}
-{% else %}
-    <p>No patch notes are available.</p>
-{% endif %}
+        {% else %}
+            <p class="alert">No patch notes are available.</p>
+        {% endif %}
+    </main>
+</body>
+</html>
