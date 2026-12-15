@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TFT Beginner's Guide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <span class="brand">TFT Insights</span>
+            <nav class="nav-links" aria-label="More tools">
+                <a href="{{ url_for('champion_usage') }}">Champion Usage</a>
+                <a href="{{ url_for('patch_notes') }}">Patch Notes</a>
+                <a href="{{ url_for('home') }}">Match Analysis</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Beginner fundamentals</p>
+                <h1>How to Play TFT</h1>
+                <p class="page-intro">
+                    Learn the core rules, build a stronger board, manage your economy,
+                    and make smarter decisions throughout each match.
+                </p>
+            </div>
+        </section>
+
+        <nav class="guide-index content-card" aria-label="Guide sections">
+            <p class="eyebrow">Start here</p>
+            {% for section in guide_sections %}
+                <a href="#guide-{{ loop.index }}">{{ loop.index }}. {{ section.title }}</a>
+            {% endfor %}
+        </nav>
+
+        <section class="guide-grid" aria-label="Beginner guide lessons">
+            {% for section in guide_sections %}
+                <article class="guide-card" id="guide-{{ loop.index }}">
+                    <span class="guide-number">Lesson {{ "%02d"|format(loop.index) }}</span>
+                    <h2>{{ section.title }}</h2>
+                    <p>{{ section.summary }}</p>
+                    <ul>
+                        {% for point in section.points %}
+                            <li>{{ point }}</li>
+                        {% endfor %}
+                    </ul>
+                </article>
+            {% endfor %}
+        </section>
+
+        <aside class="tips-card" aria-labelledby="tips-heading">
+            <p class="eyebrow">Tips and tricks</p>
+            <h2 id="tips-heading">Quick decisions for better placements</h2>
+            <div class="tips-grid">
+                {% for tip in tips %}
+                    <article class="tip-item">
+                        <span aria-hidden="true">★</span>
+                        <p>{{ tip }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        </aside>
+    </main>
+</body>
+</html>

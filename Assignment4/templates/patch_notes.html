@@ -10,7 +10,11 @@
     <main class="page-shell">
         <header class="topbar">
             <span class="brand">TFT Insights</span>
-            <a class="back-link" href="{{ url_for('home') }}">← Back to match analysis</a>
+            <nav class="nav-links" aria-label="More tools">
+                <a href="{{ url_for('beginner_guide') }}">Beginner's Guide</a>
+                <a href="{{ url_for('champion_usage') }}">Champion Usage</a>
+                <a href="{{ url_for('home') }}">Match Analysis</a>
+            </nav>
         </header>
 
         <section class="hero">
@@ -45,13 +49,21 @@
                     <p class="eyebrow">Version {{ selected_patch.version }}</p>
                     <h2>{{ selected_patch.title }}</h2>
                     <p class="patch-date">{{ selected_patch.date }}</p>
-                    {% if selected_patch.notes %}
+
+                    {% if live_error %}
+                        <p role="alert">{{ live_error }}</p>
+                    {% endif %}
+
+                    {% if live_text %}
+                        <div style="white-space: pre-line;">{{ live_text }}</div>
+                    {% elif selected_patch.notes %}
                         <ul>
                             {% for note in selected_patch.notes %}
                                 <li>{{ note }}</li>
                             {% endfor %}
                         </ul>
                     {% endif %}
+
                     {% if selected_patch.source_url %}
                         <a href="{{ selected_patch.source_url }}" target="_blank"
                            rel="noopener noreferrer">

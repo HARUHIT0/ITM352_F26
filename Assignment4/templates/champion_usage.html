@@ -10,7 +10,11 @@
     <main class="page-shell">
         <header class="topbar">
             <span class="brand">TFT Insights</span>
-            <a class="back-link" href="{{ url_for('home') }}">← Back to match analysis</a>
+            <nav class="nav-links" aria-label="More tools">
+                <a href="{{ url_for('beginner_guide') }}">Beginner's Guide</a>
+                <a href="{{ url_for('patch_notes') }}">Patch Notes</a>
+                <a href="{{ url_for('home') }}">Match Analysis</a>
+            </nav>
         </header>
 
         <section class="hero">
